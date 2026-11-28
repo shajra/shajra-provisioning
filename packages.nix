@@ -7,9 +7,7 @@
 
 let
 
-  # REVISIT: 2026-11-01: BLOCKED: Can't build profiterole with 9.12.4
-  # nix --refresh build nixpkgs/nixpkgs-unstable#haskell.packages.ghc9123.profiterole
-  ghc = "ghc9103";
+  ghc = "ghc912";
 
   when = lib.optionalAttrs;
 
@@ -177,7 +175,7 @@ rec {
         "signal-desktop"
       ];
       linux = np.pick { linux = "home"; } [
-        "irccloud" # REVISIT: 2026-11-01: BLOCKED: Unsupported for Darwin
+        "irccloud" # REVISIT: 2026-12-22: BLOCKED: Unsupported for Darwin
       ];
     in
     every // linux;
@@ -238,13 +236,13 @@ rec {
       "noto-fonts-color-emoji" # popular font, might like it
       "noto-fonts" # popular font, might like it
       "source-serif" # serif font to complement Sauce Code Pro
+      "symbola" # another Unicode fallback font
     ]
     // (lib.filterAttrs (_: v: lib.isDerivation v) np.nixpkgs.home.nerd-fonts);
 
   nixpkgs.build.fonts = pickAll "home" [
     "sf-symbols" # font with application icons
     "sketchybar-font" # font with application icons
-    "symbola" # another Unicode fallback font
   ];
 
   nixpkgs.prebuilt.programming.c =
@@ -349,6 +347,7 @@ rec {
     "cabal2nix"
     "cabal-install"
     "stack"
+    "speedscope"
     "haskell.compiler.${ghc}"
     "haskell.packages.${ghc}.cabal-fmt"
     "haskell.packages.${ghc}.djinn"
@@ -362,10 +361,10 @@ rec {
     "haskell.packages.${ghc}.hlint"
     "haskell.packages.${ghc}.hoogle"
     "haskell.packages.${ghc}.hp2pretty"
-    "haskell.packages.${ghc}.profiterole"
-    "haskell.packages.${ghc}.profiteur"
     "haskell.packages.${ghc}.stylish-haskell"
   ];
+
+  nixpkgs.build.programming.haskell = { };
 
   haskell-nix.prebuilt.programming.haskell = {
     # DESIGN: don't use enough to want to think about a cache miss

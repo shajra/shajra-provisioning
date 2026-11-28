@@ -10,9 +10,9 @@
  ;; run-type must be "executable"
  (run-target-short     . "home-manager")
  ;; run-target-long will always prefix "bin/"
- (nix-latest           . "2.35.4")
- (nix-stable           . "2.34.9")
- (nixos-latest         . "26.05")
+ (nix-latest           . "2.36.1")
+ (nix-stable           . "2.35.6")
+ (nixos-latest         . "26.11")
  (platforms            . "\n\
 - Linux on x86-64 machines\n\
 - MacOS on x86-64 machines\n\

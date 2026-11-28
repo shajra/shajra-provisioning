@@ -13,7 +13,7 @@
     emacs-overlay.url = "github:nix-community/emacs-overlay";
     haskell-nix.url = "github:input-output-hk/haskell.nix";
     home-manager.url = "github:shajra/home-manager/feature/lieer-address-override";
-    nix-darwin.url = "github:LnL7/nix-darwin/nix-darwin-26.05";
+    nix-darwin.url = "github:LnL7/nix-darwin/nix-darwin-26.11";
     nur.url = "github:nix-community/NUR";
     shajra-private.url = "github:shajra/empty";
     vscode-overlay.url = "github:nix-community/nix-vscode-extensions";
@@ -80,7 +80,7 @@
       flake = false;
     };
     sketchybar-font-dist = {
-      url = "https://github.com/kvndrsslr/sketchybar-app-font/releases/download/v3.0.17/sketchybar-app-font.ttf";
+      url = "https://github.com/kvndrsslr/sketchybar-app-font/releases/download/v3.0.55/sketchybar-app-font.ttf";
       flake = false;
     };
     sketchybar-font-src = {
@@ -182,15 +182,14 @@
                   else
                     "true";
                 osInstall = nixosCmd: if isDarwin then "sudo -H ${osCmd} switch" else "${osCmd} ${nixosCmd} --sudo";
-                privateOpts =
-                  "--refresh --override-input shajra-private"
-                  + " git+ssh://cake/home/tnks/src/shajra/shajra-private?ref=main";
+                # Prefer a local checkout on cake; fall back to SSH from other hosts.
+                privateOpts = ''--refresh --override-input shajra-private "$(if [ -d /home/tnks/src/shajra/shajra-private ]; then echo 'git+file:///home/tnks/src/shajra/shajra-private?ref=main'; else echo 'git+ssh://cake/home/tnks/src/shajra/shajra-private?ref=main'; fi)"'';
                 flakeOpt = ''--flake "$PRJ_ROOT#$(hostname)" --show-trace'';
               in
               {
                 commands = [
                   {
-                    # REVISIT: 2026-11-01: FIXABLE? Bootstrap is incomplete
+                    # REVISIT: 2026-12-22: FIXABLE? Bootstrap is incomplete
                     # For secrets, /var/root/.ssh/config should define access to cake.
                     name = "project-bootstrap";
                     help = "partial root config to run installers (missing SSH config)";

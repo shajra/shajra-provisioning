@@ -4,7 +4,7 @@
 (load! "modules/lang/haskell/packages" doom-emacs-dir)
 
 ;; DESIGN: match Doom
-(package! haskell-mode :pin "781e4669a0e0917fa8c532371cbfb1eb5b03b645")
+(package! haskell-mode :pin "f8309349a87c14150a4dfec4171db7c22dc6fda3")
 
 (when (and (modulep! +lsp) (not (modulep! :tools lsp +eglot)))
   ;; DESIGN: match Doom

@@ -116,13 +116,13 @@ in
   programs.dconf.enable = true;
 
   services.avahi.enable = true;
-  services.avahi.ipv4 = true;
-  services.avahi.ipv6 = true;
   services.avahi.nssmdns4 = true;
-  services.avahi.publish.addresses = true;
-  services.avahi.publish.domain = true;
-  services.avahi.publish.enable = true;
-  services.avahi.publish.userServices = true;
+  services.avahi.settings.publish.disable-publishing = false;
+  services.avahi.settings.publish.disable-user-service-publishing = false;
+  services.avahi.settings.publish.publish-addresses = true;
+  services.avahi.settings.publish.publish-domain = true;
+  services.avahi.settings.server.use-ipv4 = true;
+  services.avahi.settings.server.use-ipv6 = true;
   services.cloudflared.enable = true;
   services.cloudflared.certificateFile = "/run/secrets/cloudflared/certificate";
   services.cloudflared.tunnels."ac207d40-1f4a-412f-8a22-38dc9e717802" = {
@@ -141,7 +141,7 @@ in
 
   services.dbus.packages = [
     pkgs.dconf # DESIGN: for notifications (I think)
-    pkgs.gcr # DESIGN: for Gnome3 pinentry
+    pkgs.gcr_3 # DESIGN: for Gnome3 pinentry
   ];
   services.ddclient.enable = false; # DESIGN: Using UniFi router instead
   services.ddclient.domains = [ "jelly.dyndns.org" ];

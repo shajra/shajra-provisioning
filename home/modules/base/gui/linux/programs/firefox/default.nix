@@ -20,7 +20,9 @@ let
     auto-tab-discard
     bitwarden
     cookie-quick-manager
-    grammarly
+    # REVISIT: 2026-12-22: FIXABLE? NUR now pins grammarly 8.941.0; AMO fetch builds
+    # nix build .#legacyPackages.x86_64-linux.infra.np.nixpkgs.home.nur.repos.rycee.firefox-addons.grammarly
+    # grammarly
     tridactyl
   ];
 in

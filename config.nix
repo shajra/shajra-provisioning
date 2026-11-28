@@ -22,10 +22,11 @@
       platformSensitive = [
         "ghcid"
       ];
-      # DESIGN: https://github.com/input-output-hk/hackage.nix/blob/master/index-state-hashes.nix
+      # REVISIT: 2026-12-22: REPEATING: Update to latest
+      # https://github.com/input-output-hk/hackage.nix/blob/master/index-state-hashes.nix
       hackage.index = {
-        state = "2026-11-01T00:00:00Z";
-        sha256 = "b61e5050f4917468f7db604ff03c96a32193112c70bb7641fce2924746b0a216";
+        state = "2026-12-22T00:00:00Z";
+        sha256 = "f8b6389d498de0f7e94911811ca9eefe5322b7e59b623f596234289c3fb6c391";
       };
       nixpkgs-pin = "nixpkgs-unstable";
     };
@@ -41,13 +42,12 @@
     # Which version of Nixpkgs passed to NixOS-style modules as 'pkgs'.
     # Specific versions are specificed in external/sources.json.
     # Options:
-    #     - "stable-darwin": nixpkgs-$RELEASE_VERSION-darwin
-    #     - "stable-linux": nixos-$RELEASE_VERSION
+    #     - "stable": nixos-$RELEASE_VERSION
     #     - "unstable": nixpkgs-unstable
     pkgs = {
       system = {
-        darwin = "stable-darwin";
-        linux = "stable-linux";
+        darwin = "stable";
+        linux = "stable";
       };
       home = {
         darwin = "unstable";

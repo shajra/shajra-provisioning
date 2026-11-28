@@ -243,7 +243,7 @@ Just be aware that the version of Nixpkgs you'll get will vary as follows:
 | Configuration | Operating system | Nixpkgs version of =pkgs=                  |
 |---------------+------------------+--------------------------------------------|
 | NixOS         | NixOS            | {{{get(nixos-latest,=nixos-,=)}}}          |
-| Darwin        | macOS            | {{{get(nixos-latest,=nixpkgs-,-darwin=)}}} |
+| Darwin        | macOS            | {{{get(nixos-latest,=nixos-,=)}}}          |
 | Home          | not macOS        | =nixpkgs-unstable=                         |
 | Home          | macOS            | =nixpkgs-unstable=                         |
 
