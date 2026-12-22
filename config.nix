@@ -33,7 +33,16 @@
     nixpkgs = {
       config.allowUnfree = true;
       # DESIGN: inherit temporarily when a fix is still only on master
-      masterPkgsOverUnstable = _masterPkgs: { };
+      # REVISIT: 2026-12-22: REPEATING: Drop Antigravity from this override once
+      # unstable has antigravity-cli past 1.6.2; the IDE packages are kept with
+      # it so the Antigravity package set comes from the same nixpkgs snapshot.
+      masterPkgsOverUnstable = masterPkgs: {
+        inherit (masterPkgs)
+          antigravity-cli
+          antigravity-ide
+          antigravity-ide-fhs
+          ;
+      };
     };
   };
 

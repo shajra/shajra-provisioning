@@ -315,13 +315,16 @@ rec {
   nixpkgs.build.programming.general =
     let
       every = pickAll "home" [
+        "antigravity-cli"
         "claude-code"
         "cursor-cli"
       ];
       linux = np.pick { linux = "home"; } [
+        "antigravity-ide-fhs"
         "code-cursor-fhs"
       ];
       darwin = np.pick { darwin = "home"; } [
+        "antigravity-ide"
         "code-cursor"
       ];
     in
