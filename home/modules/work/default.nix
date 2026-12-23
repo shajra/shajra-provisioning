@@ -43,6 +43,9 @@ in
   '';
 
   home.sessionVariables = {
+    # DESIGN: Include the system cert store so Claude Code can use IT-managed
+    # CA roots installed in the macOS System keychain.
+    CLAUDE_CODE_CERT_STORE = "bundled,system";
     GIT_SSL_CAINFO = workCaBundle;
     NIX_SSL_CERT_FILE = workCaBundle;
     NODE_EXTRA_CA_CERTS = workCaRoot;
