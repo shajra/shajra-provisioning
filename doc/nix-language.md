@@ -295,7 +295,7 @@ nix eval --expr '({ a }: a + 2 ) { a = 3; b = 4; }' 2>&1 || true
                  |  ^
            Did you mean a?
 
-If we want to relax the destructuring to accept sets with other attributes, we can use a “&#x2026;” form:
+If we want to relax the destructuring to accept sets with other attributes, we can use a “&hellip;” form:
 
 ```sh
 nix eval --expr '({ a, ...}: a + 2 ) { a = 3; b = 4; }'

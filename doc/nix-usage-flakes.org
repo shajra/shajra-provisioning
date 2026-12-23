@@ -161,7 +161,6 @@ global flake:sops-nix github:Mic92/sops-nix
 global flake:systems github:nix-systems/default
 global flake:templates github:NixOS/templates
 #+end_example
-
 For example, rather than referencing the flake on the =nixpkgs-unstable= branch
 of the Nixpkgs GitHub repository with ~github:NixOS/nixpkgs/nixpkgs-unstable~,
 we can use the simpler identifier ~nixpkgs~.
@@ -224,7 +223,6 @@ git+file:///home/shajra/src/shajra-provisioning
         ├───shajra-home-manager: package 'shajra-home-manager-env'
         └───shajra-nixos-rebuild: package 'shajra-nixos-rebuild-env'
 #+end_example
-
 Flake outputs are organized in a tree of /attributes/. References to paths of
 attributes are dot-delimited. There is a standard schema for the output
 attribute tree of a flake. Nix permits outputs outside this schema.
@@ -311,7 +309,6 @@ nix search . ^ | ansifilter
 
 …
 #+end_example
-
 We're required to pass regexes as final arguments to prune down the search.
 Above we've passed =^= to match everything and return all results.
 
@@ -346,16 +343,16 @@ nix search nixpkgs 'gpu|opengl|accel' terminal | ansifilter
 ,* legacyPackages.x86_64-linux.alacritty-graphics (0.17.0)
   Cross-platform, GPU-accelerated terminal emulator
 
-,* legacyPackages.x86_64-linux.attyx (0.4.16)
+,* legacyPackages.x86_64-linux.attyx (0.4.17)
   Fast GPU-accelerated terminal emulator built with Zig
 
 ,* legacyPackages.x86_64-linux.darktile (0.0.11)
   GPU rendered terminal emulator designed for tiling window managers
 
-,* legacyPackages.x86_64-linux.kitty (0.49.2)
+,* legacyPackages.x86_64-linux.kitty (0.51.1)
   Fast, feature-rich, GPU based terminal emulator
 
-,* legacyPackages.x86_64-linux.kitty-bin (0.49.2)
+,* legacyPackages.x86_64-linux.kitty-bin (0.51.1)
   Fast, feature-rich, GPU based terminal emulator (prebuilt signed macOS app)
 
 ,* legacyPackages.x86_64-linux.leetgpu (1.2.0)
@@ -364,16 +361,15 @@ nix search nixpkgs 'gpu|opengl|accel' terminal | ansifilter
 ,* legacyPackages.x86_64-linux.ratty (0.6.0)
   GPU-rendered terminal emulator with inline 3D graphics
 
-,* legacyPackages.x86_64-linux.rio (0.5.28)
+,* legacyPackages.x86_64-linux.rio (0.5.32)
   Hardware-accelerated GPU terminal emulator powered by WebGPU
 
-,* legacyPackages.x86_64-linux.wezterm (0-unstable-2026-10-26)
+,* legacyPackages.x86_64-linux.wezterm (0-unstable-2026-12-10)
   GPU-accelerated cross-platform terminal emulator and multiplexer written by @wez and implemented in Rust
 
-,* legacyPackages.x86_64-linux.zutty (0.16-unstable-2024-08-18)
+,* legacyPackages.x86_64-linux.zutty (0.18-unstable-2026-11-16)
   X terminal emulator rendering through OpenGL ES Compute Shaders
 #+end_example
-
 If we're curious about what version of WezTerm is available in NixOS's latest
 release, we can specialize the installable we're searching as follows:
 
@@ -387,7 +383,7 @@ nix search nixpkgs/nixos-<<get("nixos-latest")>>#wezterm ^ | ansifilter
 #+end_src
 
 #+RESULTS: nix-search-remote-wezterm
-: * legacyPackages.x86_64-linux.wezterm (0-unstable-2026-03-31)
+: * legacyPackages.x86_64-linux.wezterm (0-unstable-2026-11-20)
 :   GPU-accelerated cross-platform terminal emulator and multiplexer written by @wez and implemented in Rust
 
 Here {{{get(nixos-latest,~/nixos-,~)}}} overrides the default =nixpkgs-unstable=
@@ -466,7 +462,7 @@ readlink result*
 #+end_src
 
 #+RESULTS: nix-build-link
-: /nix/store/wvd94vl5x4ks1m4kfv2v9kkfiksqyx9h-home-manager
+: /nix/store/gppmcf5nbjpgrlin370dn7sdm7nr5q8r-home-manager
 
 Following these symlinks, we can see the files the project provides:
 
@@ -489,7 +485,6 @@ result
     ├── fish
 …
 #+end_example
-
 It's common to configure these “result” symlinks as ignored in source control
 tools (for instance, for Git within a =.gitignore= file).
 
@@ -503,7 +498,7 @@ nix path-info .#<<get("package-attr-short")>>
 #+end_src
 
 #+results: nix-build-path
-: /nix/store/wvd94vl5x4ks1m4kfv2v9kkfiksqyx9h-home-manager
+: /nix/store/gppmcf5nbjpgrlin370dn7sdm7nr5q8r-home-manager
 
 ** Running commands in a shell
 
@@ -527,7 +522,7 @@ nix shell \
 #+end_src
 
 #+RESULTS: nix-shell
-: Usage: /nix/store/wvd94vl5x4ks1m4kfv2v9kkfiksqyx9h-home-manager/bin/home-manager [OPTION] COMMAND
+: Usage: /nix/store/gppmcf5nbjpgrlin370dn7sdm7nr5q8r-home-manager/bin/home-manager [OPTION] COMMAND
 : 
 : Options
 : 
@@ -601,7 +596,7 @@ nix run .#<<get("run-attr-short")>>  -- --help
 #+end_src
 
 #+RESULTS: nix-run
-: Usage: /nix/store/wvd94vl5x4ks1m4kfv2v9kkfiksqyx9h-home-manager/bin/home-manager [OPTION] COMMAND
+: Usage: /nix/store/gppmcf5nbjpgrlin370dn7sdm7nr5q8r-home-manager/bin/home-manager [OPTION] COMMAND
 : 
 : Options
 : 
@@ -665,7 +660,7 @@ nix shell --ignore-environment \
 #+end_src
 
 #+RESULTS: nix-shell-remote
-: /nix/store/wvd94vl5x4ks1m4kfv2v9kkfiksqyx9h-home-manager/bin/home-manager
+: /nix/store/gppmcf5nbjpgrlin370dn7sdm7nr5q8r-home-manager/bin/home-manager
 
 What we do with local flake references can work just as well with remote flake
 references.
@@ -716,7 +711,7 @@ nix profile list --profile /tmp/nix-profile | ansifilter
 : Flake attribute:    packages.x86_64-linux.home-manager
 : Original flake URL: git+file:///home/shajra/src/shajra-provisioning
 : Locked flake URL:   git+file:///home/shajra/src/shajra-provisioning
-: Store paths:        /nix/store/wvd94vl5x4ks1m4kfv2v9kkfiksqyx9h-home-manager
+: Store paths:        /nix/store/gppmcf5nbjpgrlin370dn7sdm7nr5q8r-home-manager
 
 If we want to uninstall a program from our profile, we can reference it by name:
 

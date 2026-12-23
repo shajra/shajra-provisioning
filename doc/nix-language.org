@@ -368,7 +368,6 @@ error:
              |  ^
        Did you mean a?
 #+end_example
-
 If we want to relax the destructuring to accept sets with other attributes, we
 can use a “...” form:
 
@@ -537,7 +536,6 @@ nix eval --impure --expr '
   submodules = false;
 }
 #+end_example
-
 Notice that because we're referencing a URL on the internet, possibly volatile,
 =nix eval= forces us to use the =--impure= option to perform this evaluation.
 

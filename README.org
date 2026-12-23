@@ -157,7 +157,6 @@ nix develop --command menu | ansifilter
   project-update                 - 1) update project dependencies
 
 #+end_example
-
 Some of these "project-" commands detect the current platform and call the
 appropriate "shajra-" command (also on the =PATH=), which then calls the
 appropriate upstream command (=home-manager=, =nixos-rebuild=, or =darwin-rebuild=).
