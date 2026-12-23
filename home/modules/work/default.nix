@@ -46,6 +46,7 @@ in
     # DESIGN: Include the system cert store so Claude Code can use IT-managed
     # CA roots installed in the macOS System keychain.
     CLAUDE_CODE_CERT_STORE = "bundled,system";
+    DOOMGITCONFIG = "${config.xdg.configHome}/doom-git/config";
     GIT_SSL_CAINFO = workCaBundle;
     NIX_SSL_CERT_FILE = workCaBundle;
     NODE_EXTRA_CA_CERTS = workCaRoot;
@@ -95,4 +96,19 @@ in
   };
 
   programs.git.settings.http.sslCAInfo = workCaBundle;
+
+  # DESIGN: Doom ignores the global Git configuration when managing packages,
+  # reading only the file named by DOOMGITCONFIG.
+  xdg.configFile."doom-git/config".text = lib.generators.toGitINI {
+    http.sslCAInfo = workCaBundle;
+    # REVISIT: 2026-12-23: Current employer blocks codeberg.org, so redirect
+    # Doom Emacs packages hosted there to GitHub mirrors.
+    url = {
+      "https://github.com/emacsmirror/android-mode".insteadOf = "https://codeberg.org/rwv/android-mode";
+      "https://github.com/emacsmirror/haskell-ts-mode".insteadOf =
+        "https://codeberg.org/pranshu/haskell-ts-mode";
+      "https://github.com/emacsmirror/shift-number".insteadOf =
+        "https://codeberg.org/ideasman42/emacs-shift-number";
+    };
+  };
 }
