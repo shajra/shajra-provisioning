@@ -271,7 +271,7 @@ in
   services.picom.enable = true;
   services.picom.vSync = true;
 
-  services.postgresql.dataDir = "/srv/postgresql/17";
+  services.postgresql.dataDir = "/srv/postgresql/18";
 
   services.printing.drivers = [ hplip ];
   services.printing.enable = true;
